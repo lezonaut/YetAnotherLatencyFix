@@ -98,11 +98,37 @@ class $modify(YALFPlayer, PlayerObject) {
     }
 };
 
-// Frame telemetry
+// Frame telemetry and HUD
 class $modify(YALFPlayLayer, PlayLayer) {
+
+    void onEnter() {
+        PlayLayer::onEnter();
+
+        auto label = CCLabelBMFont::create("YALF: Starting...", "bigFont.fnt");
+        if (label) {
+            label->setID("yalf-latency-hud");
+            label->setAnchorPoint({0.f, 1.f});
+            label->setPosition({10.f, CCDirector::sharedDirector()->getWinSize().height - 10.f});
+            label->setScale(0.35f);
+            label->setZOrder(999);
+            addChild(label);
+        }
+    }
 
     void update(float dt) {
         YALF::recordFrame(dt);
         PlayLayer::update(dt);
+
+        auto label = typeinfo_cast<CCLabelBMFont*>(getChildByID("yalf-latency-hud"));
+        if (label) {
+            label->setString(fmt::format(
+                "YALF | Inputs: {} | Avg: {:.2f} ms | Frame: {:.2f} ms",
+                YALF::stats.totalInputs,
+                YALF::stats.totalInputs > 1
+                    ? YALF::stats.totalIntervalMs / (YALF::stats.totalInputs - 1)
+                    : 0.0,
+                YALF::stats.lastFrameMs
+            ).c_str());
+        }
     }
 };
