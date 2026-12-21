@@ -104,6 +104,13 @@ class $modify(YALFPlayLayer, PlayLayer) {
     void onEnter() {
         PlayLayer::onEnter();
 
+        log::info("[YALF] PlayLayer onEnter reached");
+        FLAlertLayer::create(
+            "YALF Diagnostic",
+            "PlayLayer hook is working!",
+            "OK"
+        )->show();
+
         auto label = CCLabelBMFont::create("YALF: Starting...", "bigFont.fnt");
         if (label) {
             label->setID("yalf-latency-hud");
