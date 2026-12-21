@@ -1,0 +1,11 @@
+{
+    "geode": ">=4.0.0",
+    "gd": {
+        "android": "2.2091"
+    },
+    "id": "com.combox.yetanotherlatencyfix",
+    "name": "YetAnotherLatencyFix",
+    "version": "1.0.0",
+    "developer": "ComboX",
+    "description": "Input telemetry and latency experiments for Geometry Dash."
+}
