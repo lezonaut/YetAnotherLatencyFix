@@ -5,7 +5,7 @@
     },
     "id": "com.combox.yetanotherlatencyfix",
     "name": "YetAnotherLatencyFix",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "developer": "ComboX",
     "description": "Input telemetry and latency experiments for Geometry Dash."
 }
